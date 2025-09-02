@@ -7,6 +7,11 @@
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,
+    "paths": {
+      "ngxsmk-help-tour": [
+        "./dist/ngxsmk-help-tour"
+      ]
+    },
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
     "isolatedModules": true,
@@ -22,5 +27,19 @@
     "typeCheckHostBindings": true,
     "strictTemplates": true
   },
-  "files": []
+  "files": [],
+  "references": [
+    {
+      "path": "./projects/ngxsmk-help-tour/tsconfig.lib.json"
+    },
+    {
+      "path": "./projects/ngxsmk-help-tour/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/ngxsmk-help-tour-demo/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/ngxsmk-help-tour-demo/tsconfig.spec.json"
+    }
+  ]
 }

@@ -3,5 +3,120 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
+    "ngxsmk-help-tour": {
+      "projectType": "library",
+      "root": "projects/ngxsmk-help-tour",
+      "sourceRoot": "projects/ngxsmk-help-tour/src",
+      "prefix": "ngxsmk",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/ngxsmk-help-tour/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/ngxsmk-help-tour/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "tsConfig": "projects/ngxsmk-help-tour/tsconfig.spec.json"
+          }
+        }
+      }
+    },
+    "ngxsmk-help-tour-demo": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "projects/ngxsmk-help-tour-demo",
+      "sourceRoot": "projects/ngxsmk-help-tour-demo/src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/ngxsmk-help-tour-demo/src/main.ts",
+            "tsConfig": "projects/ngxsmk-help-tour-demo/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/ngxsmk-help-tour-demo/public"
+              }
+            ],
+            "styles": [
+              "projects/ngxsmk-help-tour-demo/src/styles.scss"
+            ],
+            "server": "projects/ngxsmk-help-tour-demo/src/main.server.ts",
+            "outputMode": "server",
+            "ssr": {
+              "entry": "projects/ngxsmk-help-tour-demo/src/server.ts"
+            }
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "ngxsmk-help-tour-demo:build:production"
+            },
+            "development": {
+              "buildTarget": "ngxsmk-help-tour-demo:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n"
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "tsConfig": "projects/ngxsmk-help-tour-demo/tsconfig.spec.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "projects/ngxsmk-help-tour-demo/public"
+              }
+            ],
+            "styles": [
+              "projects/ngxsmk-help-tour-demo/src/styles.scss"
+            ]
+          }
+        }
+      }
+    }
   }
 }

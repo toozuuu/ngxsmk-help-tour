@@ -1,0 +1,30 @@
+{
+  "name": "ngxsmk-help-tour",
+  "version": "1.0.0",
+  "description": "Angular 17+ standalone help/spotlight tour (overlay, beacons, keyboard, a11y)",
+  "license": "MIT",
+  "keywords": [
+    "angular",
+    "tour",
+    "onboarding",
+    "spotlight",
+    "overlay",
+    "walkthrough",
+    "ngxsmk"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your/repo.git"
+  },
+  "sideEffects": false,
+  "peerDependencies": {
+    "@angular/common": ">=17 <20",
+    "@angular/core": ">=17 <20",
+    "@angular/router": ">=17 <20"
+  },
+  "ngPackage": {
+    "lib": {
+      "entryFile": "src/public-api.ts"
+    }
+  }
+}
